@@ -1,98 +1,183 @@
-# RAG-Based Document Question Answering System 🤖📄
+# 🤖 RAG-Powered Document Q&A System
 
-This project implements a **Retrieval-Augmented Generation (RAG) chatbot** that allows users to upload PDF documents, ask questions based on the content, and receive accurate, document-specific answers. It combines the power of **Cohere** for language processing and embeddings, **Pinecone** for efficient vector storage and retrieval, and **Streamlit** for a user-friendly interface.
-
----
-
-## Features ✨
-
-- **PDF Processing**: Extracts text from uploaded PDF documents and splits it into manageable chunks for embedding and storage.  
-- **Embedding and Retrieval**: Uses Cohere's embeddings for encoding document chunks and Pinecone for scalable vector similarity search.  
-- **Question Answering**: Leverages Cohere's language models to generate accurate responses by retrieving and analyzing relevant document chunks.  
-- **Interactive Interface**: Provides a simple and intuitive interface using Streamlit for uploading documents, entering queries, and viewing results.  
+![GitHub Repo stars](https://img.shields.io/github/stars/akshatkumar436/RAG-Powered-Document-Q-A-System?style=social)
+![GitHub forks](https://img.shields.io/github/forks/akshatkumar436/RAG-Powered-Document-Q-A-System?style=social)
+![License](https://img.shields.io/github/license/akshatkumar436/RAG-Powered-Document-Q-A-System)
+![Python](https://img.shields.io/badge/Python-3.8+-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
 
 ---
 
-## How to Use 🚀
+## 🚀 Overview
 
-Follow the steps below to run and interact with the project:
+A **Retrieval-Augmented Generation (RAG) chatbot** that allows users to upload PDF documents and ask intelligent questions based on their content.
 
-### 1. Clone the Repository
-Clone the repository to your local system using the following command:
+This system uses:
+- 🧠 Cohere (Embeddings + LLM)
+- 🔍 Pinecone (Vector Database)
+- 🖥️ Streamlit (UI)
+
+---
+
+## 🧠 How It Works (Architecture)
+
+```mermaid
+graph TD
+A[User Uploads PDF] --> B[Text Extraction]
+B --> C[Chunking]
+C --> D[Embeddings via Cohere]
+D --> E[Store in Pinecone]
+
+F[User Query] --> G[Convert to Embedding]
+G --> H[Similarity Search in Pinecone]
+H --> I[Relevant Chunks Retrieved]
+I --> J[LLM (Cohere)]
+J --> K[Final Answer to User]
+````
+
+---
+
+## ✨ Features
+
+* 📄 PDF text extraction & chunking
+* 🧠 Semantic search using embeddings
+* ⚡ Fast retrieval via Pinecone
+* 💬 Context-aware AI answers
+* 🖥️ Clean Streamlit interface
+
+---
+
+## 📸 Demo Screenshots
+
+### 🔹 Upload Interface
+
+![Upload UI](https://via.placeholder.com/800x400?text=Upload+PDF+UI)
+
+### 🔹 Question Answering
+
+![QA UI](https://via.placeholder.com/800x400?text=Question+Answering+UI)
+
+---
+
+## 🛠️ Tech Stack
+
+* Python
+* Streamlit
+* Cohere API
+* Pinecone
+
+---
+
+## 📦 Installation & Setup
+
+### 1️⃣ Clone Repository
+
 ```bash
-git clone https://github.com/VivekChauhan05/RAG_Document_Question_Answering.git
-cd RAG_Document_Question_Answering
+git clone https://github.com/akshatkumar436/RAG-Powered-Document-Q-A-System
+cd RAG-Powered-Document-Q-A-System
 ```
 
-### 2. Create and Activate a Virtual Environment 🏗️
-Create a virtual environment and activate it to isolate project dependencies:
+---
+
+### 2️⃣ Create Virtual Environment
 
 ```bash
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-### 3. Install Dependencies 📦
-Install the required Python libraries using the provided requirements.txt file:
+Activate:
+
+```bash
+# Windows
+venv\Scripts\activate
+
+# Mac/Linux
+source venv/bin/activate
+```
+
+---
+
+### 3️⃣ Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Obtain API Keys 🔑
-Get your API keys for:
+---
 
-- Cohere: Sign up at Cohere to obtain an API key.
-- Pinecone: Sign up at Pinecone to obtain an API key.
-These keys will be entered via the Streamlit interface when running the app.
+### 4️⃣ Add API Keys 🔑
 
-### 5. Run the Application 🏃‍♂️
+* Cohere → [https://cohere.com](https://cohere.com)
+* Pinecone → [https://www.pinecone.io](https://www.pinecone.io)
 
-Launch the Streamlit application:
+Enter keys in Streamlit UI.
+
+---
+
+### 5️⃣ Run the App
 
 ```bash
 cd src
 streamlit run app.py
 ```
 
-### 6. Access the Application 🌐
-Once the application is running, open your browser and navigate to the URL provided by Streamlit, typically http://localhost:8501.
+---
 
-### 7. Upload a Document 📄
-Use the interface to upload a PDF file containing the content you want to query.
+### 6️⃣ Open in Browser 🌐
 
-### 8. Ask Questions ❓
-- Enter your question in the query box. The chatbot will:
+[http://localhost:8501](http://localhost:8501)
 
-- Retrieve relevant chunks of text from the uploaded document.
-- Generate a precise and context-aware response.
+---
 
-# Project Structure 📁
+## 🧑‍💻 Usage
+
+1. Upload your PDF
+2. Ask a question
+3. Get accurate AI-generated answers
+
+---
+
+## 📁 Project Structure
+
 ```bash
-├── app.py                # Main application file with Streamlit interface
-├── vectorstore.py        # Handles PDF processing, embedding, and retrieval
-├── chatbot.py            # Handles user interaction and response generation
-├── requirements.txt      # Project dependencies
-├── README.md             # Project documentation
+.
+├── src/
+│   ├── app.py
+│   ├── vectorstore.py
+│   ├── chatbot.py
+│
+├── requirements.txt
+├── README.md
+└── LICENSE
 ```
 
-### Future Enhancements 🚧
-Add support for multi-language documents.
-Enhance the UI with multi-document support and export options for chat history.
-Enable deployment to cloud platforms for wider accessibility.
-Integrate additional vector databases for broader compatibility.
+---
 
-## Contributing 🤝
+## 🚧 Future Improvements
 
+* 🌍 Multi-language support
+* 📚 Multi-document support
+* ☁️ Cloud deployment
+* 💾 Chat history export
+* 🔄 Multiple vector DB support
 
-🚀 We warmly welcome contributions to enhance this project! Whether it's fixing bugs, adding new features, or improving documentation, your efforts will help make this project better for everyone. Let's collaborate and build something amazing together! 🌟✨
+---
 
-### License  📜
+## 🤝 Contributing
 
-This project is licensed under the Apache License. See the `LICENSE` file for more details.
+```bash
+git checkout -b feature-name
+git commit -m "Added new feature"
+git push origin feature-name
+```
 
-### Acknowledgments 🙏
+---
 
-- **Cohere AI** for their powerful embedding and language models. 🧠✨
-- **Pinecone** for scalable vector search infrastructure. 🔍⚡
-- **Streamlit** for making it easy to build interactive data apps. 📊🎉
+## 📜 License
+
+Apache License
+
+---
+
+## ⭐ Show Your Support
+
